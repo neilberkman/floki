@@ -14,13 +14,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        elixir: ["1.18.4", "1.15"]
-        otp: ["27.3", "24.2"]
+        elixir: ["1.19.4", "1.18.4", "1.15"]
+        otp: ["28.3", "27.3", "24.2"]
         parser: [fast_html, html5ever, mochiweb]
         exclude:
+          - elixir: "1.19.4"
+            otp: "27.3"
+          - elixir: "1.19.4"
+            otp: "24.2"
+
+          - elixir: "1.18.4"
+            otp: "28.3"
           - elixir: "1.18.4"
             otp: "24.2"
 
+          - elixir: "1.15"
+            otp: "28.3"
           - elixir: "1.15"
             otp: "27.3"
 
